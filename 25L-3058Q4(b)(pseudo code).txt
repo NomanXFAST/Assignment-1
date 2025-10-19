@@ -1,0 +1,32 @@
+START
+  INPUT x, y
+
+  // Step 1: Axis or Origin check
+  IF x = 0 AND y = 0 THEN
+        PRINT "Point lies at Origin"
+  ELSE IF x = 0 THEN
+        PRINT "Point lies on Y-axis"
+  ELSE IF y = 0 THEN
+        PRINT "Point lies on X-axis"
+  ELSE
+        // Step 2: Quadrant check with switch
+        SWITCH (x > 0)
+            CASE 1:   // x > 0 → 1st or 4th quadrant
+                SWITCH (y > 0)
+                    CASE 1: PRINT "Point lies in 1st Quadrant"
+                    CASE 0: PRINT "Point lies in 4th Quadrant"
+                END SWITCH
+                BREAK
+            CASE 0:   // x < 0 → 2nd or 3rd quadrant
+                SWITCH (y > 0)
+                    CASE 1: PRINT "Point lies in 2nd Quadrant"
+                    CASE 0: PRINT "Point lies in 3rd Quadrant"
+                END SWITCH
+                BREAK
+            DEFAULT:
+                PRINT "Invalid input"
+        END SWITCH
+  END IF
+END
+
+

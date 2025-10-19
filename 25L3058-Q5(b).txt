@@ -1,0 +1,52 @@
+START
+
+// Step 1: Take input
+INPUT birth_day, birth_month, birth_year
+INPUT current_day, current_month, current_year
+
+// Step 2: Store number of days in each month
+days_in_month = [31,28,31,30,31,30,31,31,30,31,30,31]
+
+// Step 3: Function to check leap year
+FUNCTION isLeapYear(year):
+    IF (year % 400 == 0) OR (year % 4 == 0 AND year % 100 != 0) THEN
+        RETURN true
+    ELSE
+        RETURN false
+    END IF
+END FUNCTION
+
+// Step 4: Adjust February for leap year
+IF isLeapYear(current_year) THEN
+    days_in_month[1] = 29   // February = 29
+ELSE
+    days_in_month[1] = 28
+END IF
+
+// Step 5: Start by subtracting years
+age_years = current_year - birth_year
+age_months = 0
+age_days = 0
+
+// Step 6: Adjust days
+IF current_day < birth_day THEN
+    current_day = current_day + days_in_month[current_month - 2] // previous month days
+    current_month = current_month - 1
+    age_days = current_day - birth_day
+ELSE
+    age_days = current_day - birth_day
+END IF
+
+// Step 7: Adjust months
+IF current_month < birth_month THEN
+    current_month = current_month + 12
+    age_years = age_years - 1
+    age_months = current_month - birth_month
+ELSE
+    age_months = current_month - birth_month
+END IF
+
+// Step 8: Display final result
+PRINT "Your Age is: ", age_years, " Years ", age_months, " Months ", age_days, " Days"
+
+END
